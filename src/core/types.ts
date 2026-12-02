@@ -11,6 +11,11 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
+export type Allocation = { signalId: string; title: string; from: string; to: string; edgeIds: string[]; edgeLabels: string[]; meters: number; limit: number }
+export type Snapshot = {
+  id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result
+  plan?: Allocation[]; stamps?: Record<string, string>; draft?: string
+  patch?: { closed: string[]; complete: boolean }
+}
+export type Handoff = { runId: string; at: string; note: string; draft?: string; verifiedAt?: string }
 export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }

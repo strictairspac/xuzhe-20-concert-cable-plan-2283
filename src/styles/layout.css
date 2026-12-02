@@ -58,6 +58,10 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .run-choice { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
 .run-choice[aria-pressed=true] { border-left: 4px solid var(--accent); padding-left: 9px; background: var(--panel-strong); }
 .signed-note { padding: 13px 16px; background: var(--panel-strong); margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.voucher-panel { margin-top: 20px; }
+.voucher-row { display: flex; gap: 10px; align-items: stretch; }
+.voucher-row .run-choice { flex: 1; min-width: 0; }
+.voucher-side { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 980px) {
   .masthead { gap: 16px; padding-inline: 23px; }
   .masthead nav { gap: 14px; justify-content: start; }
